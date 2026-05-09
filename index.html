@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parcelación El Edén – Rionegro, Antioquia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- n8n Chat -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       PARCELACIÓN EL EDÉN — ESTILOS
+       ============================================= */
+
+    :root {
+      --verde-oscuro: #1a3320;
+      --verde-medio: #2d5a3d;
+      --verde-claro: #4a8c5c;
+      --verde-sage: #8aab80;
+      --dorado: #c9a84c;
+      --dorado-claro: #e8c97a;
+      --tierra: #8b6347;
+      --crema: #f5f0e8;
+      --blanco: #fdfaf5;
+      --negro: #0d0d0d;
+      --gris-texto: #3a3530;
+
+      /* n8n Chat */
+      --chat--color-primary: #1a3320;
+      --chat--color-primary-shade-50: #24452b;
+      --chat--color-primary-shade-100: #102014;
+      --chat--toggle--background: #1a3320;
+      --chat--toggle--hover--background: #2d5a38;
+      --chat--toggle--active--background: #0f1f13;
+      --chat--header--background: #1a3320;
+      --chat--header--color: #ffffff;
+      --chat--message--user--background: #1a3320;
+      --chat--message--user--color: #ffffff;
+      --chat--message--bot--background: #f8f5ef;
+      --chat--message--bot--color: #1a3320;
+      --chat--textarea--background: #ffffff;
+      --chat--textarea--color: #1a3320;
+      --chat--textarea--border: 1px solid #d6d0c4;
+      --chat--body--background: #f8f5ef;
+      --chat--border-radius: 20px;
+      --chat--font-family: 'Montserrat', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--blanco);
+      color: var(--gris-texto);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10, 25, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; letter-spacing: 0.15em;
+      color: var(--dorado-claro); text-transform: uppercase;
+    }
+    .nav-logo span { font-style: italic; color: #fff; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dorado-claro); }
+    .nav-cta {
+      background: var(--dorado); color: var(--negro);
+      padding: 10px 22px; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--dorado-claro); }
+
+    /* ─── HERO ─── */
+    #hero {
+      height: 100vh; min-height: 680px; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #0a1a0d 0%, #1a3320 40%, #2d5a3d 100%);
+    }
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://drive.google.com/uc?export=view&id=1Ol6mfzG4szyJwYkEId4iU5HmpyV81L3T') center/cover;
+      opacity: 0.35;
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(10,26,13,0.5) 0%, rgba(10,26,13,0.7) 60%, rgba(10,26,13,0.95) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 24px;
+      animation: fadeUp 1.2s ease both;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--dorado); margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--dorado); opacity: 0.6;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; color: #fff; line-height: 1.05; margin-bottom: 12px;
+    }
+    .hero-title em { color: var(--dorado-claro); font-style: italic; }
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 2vw, 1rem); color: rgba(255,255,255,0.7);
+      font-weight: 300; letter-spacing: 0.06em; max-width: 540px; margin: 0 auto 42px; line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 0.6rem; letter-spacing: 0.2em; z-index: 2;
+    }
+    .scroll-line {
+      width: 1px; height: 40px; background: rgba(201,168,76,0.5);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce { 0%,100% { transform: scaleY(1); opacity:1; } 50% { transform: scaleY(0.5); opacity:0.3; } }
+
+    /* ─── BOTONES GLOBALES ─── */
+    .btn-primary {
+      background: var(--dorado); color: var(--negro);
+      padding: 14px 34px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer;
+      text-decoration: none; transition: all 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: #fff;
+      padding: 13px 34px; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.45); cursor: pointer;
+      text-decoration: none; transition: all 0.2s; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--dorado); color: var(--dorado); }
+    .btn-wa {
+      background: #25D366; color: #fff;
+      padding: 13px 28px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer;
+      text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-wa:hover { background: #20bc5a; transform: translateY(-2px); }
+
+    /* ─── SECCIONES ─── */
+    section { padding: 96px 6%; }
+    .section-label {
+      font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--dorado); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--dorado); opacity: 0.5; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 300; color: var(--verde-oscuro);
+      line-height: 1.1; margin-bottom: 24px;
+    }
+    .section-title em { color: var(--dorado); font-style: italic; }
+
+    /* ─── SOBRE EL PROYECTO ─── */
+    #sobre {
+      background: var(--crema);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .sobre-img-wrap { position: relative; }
+    .sobre-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .sobre-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--dorado); padding: 28px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--negro); line-height: 1; }
+    .badge-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--negro); }
+    .sobre-desc { font-size: 0.95rem; line-height: 1.85; color: var(--gris-texto); margin-bottom: 36px; }
+    .sobre-bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .sobre-bullets li { display: flex; align-items: flex-start; gap: 14px; font-size: 0.85rem; line-height: 1.5; }
+    .bullet-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--dorado); margin-top: 6px; }
+
+    /* ─── SERVICIOS ─── */
+    #servicios { background: var(--verde-oscuro); text-align: center; }
+    .servicios-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2px; margin-top: 60px;
+    }
+    .servicio-card {
+      background: rgba(255,255,255,0.04); padding: 48px 28px;
+      border: 1px solid rgba(201,168,76,0.15); transition: background 0.3s;
+    }
+    .servicio-card:hover { background: rgba(201,168,76,0.08); }
+    .servicio-icon { font-size: 2rem; margin-bottom: 16px; }
+    .servicio-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--dorado-claro); margin-bottom: 8px; }
+    .servicio-card p { font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    #servicios .section-title { color: var(--crema); }
+
+    /* ─── UBICACIÓN ─── */
+    #ubicacion { background: #fff; }
+    .ubicacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .distancias { margin-top: 36px; display: flex; flex-direction: column; }
+    .distancia-item {
+      display: flex; align-items: center; gap: 20px;
+      padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .dist-icon { font-size: 1.4rem; width: 36px; text-align: center; }
+    .dist-info h4 { font-size: 0.82rem; font-weight: 600; color: var(--verde-oscuro); }
+    .dist-info span { font-size: 0.72rem; color: var(--dorado); font-weight: 600; letter-spacing: 0.05em; }
+    .map-container { border: 1px solid rgba(0,0,0,0.1); overflow: hidden; }
+    .map-container iframe { width: 100%; height: 420px; border: 0; display: block; }
+    .map-label {
+      padding: 14px 20px; background: var(--verde-oscuro);
+      color: var(--dorado-claro); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ─── LOTES ─── */
+    #lotes { background: var(--crema); }
+    .lotes-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+    .filtros { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filtro-btn {
+      padding: 8px 20px; border: 1px solid rgba(0,0,0,0.2); background: transparent;
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+    }
+    .filtro-btn.active, .filtro-btn:hover { background: var(--verde-oscuro); color: #fff; border-color: var(--verde-oscuro); }
+    .lotes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .lote-card {
+      background: #fff; border: 1px solid rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden;
+    }
+    .lote-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .lote-img { height: 200px; position: relative; overflow: hidden; }
+    .lote-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lote-estado {
+      position: absolute; top: 14px; right: 14px;
+      padding: 5px 14px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .estado-disponible { background: var(--dorado); color: var(--negro); }
+    .estado-vendido { background: rgba(0,0,0,0.6); color: #fff; }
+    .lote-body { padding: 22px 24px; }
+    .lote-num { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--verde-sage); margin-bottom: 6px; }
+    .lote-area { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--verde-oscuro); line-height: 1; }
+    .lote-area span { font-size: 0.9rem; color: var(--gris-texto); }
+    .lote-precio { font-size: 1rem; font-weight: 600; color: var(--dorado); margin: 10px 0 16px; }
+    .lote-precio.vendido { color: var(--gris-texto); opacity: 0.5; font-size: 0.85rem; }
+    .lote-m2 { font-size: 0.72rem; color: rgba(0,0,0,0.4); margin-bottom: 18px; }
+    .lote-actions { display: flex; gap: 8px; }
+    .btn-lote-detail {
+      flex: 1; padding: 10px; border: 1px solid var(--verde-oscuro); background: transparent;
+      color: var(--verde-oscuro); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+    }
+    .btn-lote-detail:hover { background: var(--verde-oscuro); color: #fff; }
+    .btn-lote-wa {
+      flex: 1; padding: 10px; border: none; background: #25D366; color: #fff;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-lote-wa:hover { background: #20bc5a; }
+
+    /* ─── COMPARADOR ─── */
+    #comparador { background: var(--verde-oscuro); }
+    #comparador .section-title { color: #fff; }
+    .comparador-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 52px; border: 1px solid rgba(201,168,76,0.2); }
+    .comp-card { padding: 36px 28px; border-right: 1px solid rgba(201,168,76,0.15); position: relative; }
+    .comp-card:last-child { border-right: none; }
+    .comp-card.featured { background: rgba(201,168,76,0.08); }
+    .comp-tag {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--dorado); color: var(--negro); padding: 5px 18px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+    }
+    .comp-lote-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--dorado-claro); line-height: 1; margin-bottom: 4px; }
+    .comp-label { font-size: 0.62rem; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+    .comp-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .comp-row:last-of-type { border-bottom: none; }
+    .comp-key { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+    .comp-val { font-size: 0.78rem; font-weight: 600; color: #fff; }
+    .comp-val.highlight { color: var(--dorado-claro); }
+    .comp-cta { text-align: center; margin-top: 52px; }
+
+    /* ─── TORNEO DE LOTES ─── */
+    #torneo { background: var(--negro); }
+    #torneo .section-label { color: var(--dorado-claro); }
+    #torneo .section-title { color: #fff; }
+    .torneo-subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.5); max-width: 560px; margin-bottom: 52px; line-height: 1.7; }
+
+    .torneo-arena {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch;
+      border: 1px solid rgba(201,168,76,0.2); min-height: 460px;
+    }
+    .torneo-slot {
+      padding: 40px 32px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 18px; position: relative; transition: background 0.3s;
+      cursor: pointer; background: rgba(255,255,255,0.02);
+    }
+    .torneo-slot:hover { background: rgba(201,168,76,0.05); }
+    .torneo-slot.ganador { background: rgba(201,168,76,0.12); border: 2px solid var(--dorado); }
+    .torneo-slot.perdedor { background: rgba(0,0,0,0.3); opacity: 0.5; }
+
+    .slot-img {
+      width: 100%; max-width: 260px; height: 180px;
+      object-fit: cover; display: block;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+    .slot-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--dorado); line-height: 1; }
+    .slot-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .slot-area { font-size: 1.1rem; font-weight: 600; color: #fff; }
+    .slot-precio { font-size: 0.85rem; color: var(--dorado-claro); font-weight: 500; }
+    .slot-m2 { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+    .slot-votos-bar { width: 100%; max-width: 240px; height: 4px; background: rgba(255,255,255,0.1); margin-top: 4px; }
+    .slot-votos-fill { height: 100%; background: var(--dorado); width: 0%; transition: width 0.6s ease; }
+    .slot-votos-num { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+    .btn-votar {
+      padding: 14px 36px; border: 1px solid var(--dorado); background: transparent;
+      color: var(--dorado); font-family: 'Montserrat', sans-serif; font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-votar:hover { background: var(--dorado); color: var(--negro); }
+    .btn-votar:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .torneo-vs {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 32px; border-left: 1px solid rgba(201,168,76,0.15); border-right: 1px solid rgba(201,168,76,0.15);
+      gap: 16px;
+    }
+    .vs-text { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: rgba(201,168,76,0.3); line-height: 1; }
+    .vs-ronda { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .vs-skip {
+      padding: 8px 16px; border: 1px solid rgba(255,255,255,0.1); background: transparent;
+      color: rgba(255,255,255,0.3); font-family: 'Montserrat', sans-serif; font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 12px;
+    }
+    .vs-skip:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); }
+
+    .torneo-footer { margin-top: 48px; }
+    .marcador-titulo { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+    .marcador-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+    .marcador-item {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; transition: background 0.2s;
+    }
+    .marcador-item.lider { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.06); }
+    .marcador-lote { font-size: 0.65rem; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; }
+    .marcador-puntaje { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--dorado); line-height: 1; }
+    .marcador-barra { height: 2px; background: rgba(255,255,255,0.08); margin-top: 4px; }
+    .marcador-barra-fill { height: 100%; background: var(--dorado); transition: width 0.6s ease; }
+
+    .torneo-ganador-banner {
+      margin-top: 40px; padding: 40px 36px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.35);
+      display: none; text-align: center;
+    }
+    .torneo-ganador-banner.visible { display: block; animation: fadeUp 0.5s ease; }
+    .banner-corona { font-size: 2.5rem; margin-bottom: 12px; }
+    .banner-titulo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--dorado-claro); margin-bottom: 6px; }
+    .banner-sub { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+
+    /* ─── MASTERPLAN ─── */
+    #masterplan { background: #fff; }
+    .masterplan-content { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; margin-top: 48px; }
+    .masterplan-img {
+      background: var(--crema); border: 1px solid rgba(0,0,0,0.1);
+      min-height: 440px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--verde-sage);
+      font-style: italic; overflow: hidden;
+    }
+    .masterplan-leyenda { display: flex; flex-direction: column; gap: 14px; }
+    .leyenda-item { display: flex; align-items: center; gap: 14px; }
+    .leyenda-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+    .leyenda-item span { font-size: 0.8rem; }
+
+    /* ─── DOCUMENTOS ─── */
+    #documentos { background: var(--crema); }
+    .docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+    .doc-card {
+      background: #fff; padding: 36px 28px; border: 1px solid rgba(0,0,0,0.07);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transition: all 0.3s;
+    }
+    .doc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .doc-icon { font-size: 2.5rem; }
+    .doc-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--verde-oscuro); }
+    .doc-card p { font-size: 0.75rem; color: rgba(0,0,0,0.5); line-height: 1.6; }
+    .btn-doc {
+      margin-top: auto; padding: 10px 22px; background: var(--verde-oscuro); color: #fff;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;
+      text-decoration: none; display: inline-block; transition: background 0.2s;
+    }
+    .btn-doc:hover { background: var(--dorado); color: var(--negro); }
+
+    /* ─── BENEFICIOS ─── */
+    #beneficios { background: linear-gradient(135deg, var(--verde-oscuro) 0%, #0a1a0d 100%); }
+    #beneficios .section-title { color: #fff; }
+    .bene-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 52px; }
+    .bene-card { padding: 40px 36px; border: 1px solid rgba(201,168,76,0.2); background: rgba(255,255,255,0.03); transition: background 0.3s; }
+    .bene-card:hover { background: rgba(201,168,76,0.06); }
+    .bene-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 16px; }
+    .bene-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--dorado-claro); margin-bottom: 10px; letter-spacing: 0.05em; }
+    .bene-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+    /* ─── TESTIMONIOS ─── */
+    #testimonios { background: var(--crema); }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+    .test-card { background: #fff; padding: 36px 28px; border: 1px solid rgba(0,0,0,0.06); }
+    .test-stars { color: var(--dorado); font-size: 0.85rem; margin-bottom: 16px; }
+    .test-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--gris-texto); line-height: 1.65; margin-bottom: 24px; }
+    .test-autor { display: flex; align-items: center; gap: 14px; }
+    .test-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--verde-sage);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+    }
+    .test-autor h4 { font-size: 0.78rem; font-weight: 600; }
+    .test-autor span { font-size: 0.68rem; color: rgba(0,0,0,0.4); }
+
+    /* ─── CONTACTO ─── */
+    #contacto { background: var(--verde-oscuro); }
+    #contacto .section-title { color: #fff; }
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 52px; }
+    .contacto-info { color: rgba(255,255,255,0.7); }
+    .contacto-info p { font-size: 0.85rem; line-height: 1.8; margin-bottom: 32px; }
+    .contacto-dato { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .contacto-dato .ci-icon { font-size: 1.3rem; }
+    .contacto-dato .ci-text h4 { font-size: 0.72rem; color: var(--dorado-claro); letter-spacing: 0.1em; text-transform: uppercase; }
+    .contacto-dato .ci-text span { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .contacto-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-input {
+      width: 100%; padding: 14px 18px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.82rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus { border-color: var(--dorado); }
+    select.form-input option { background: var(--verde-oscuro); color: #fff; }
+    textarea.form-input { resize: vertical; min-height: 110px; }
+    .btn-enviar {
+      padding: 16px 40px; background: var(--dorado); color: var(--negro);
+      font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer;
+      transition: all 0.2s; width: 100%;
+    }
+    .btn-enviar:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050e07; padding: 48px 6%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--dorado-claro); letter-spacing: 0.12em; }
+    .footer-logo span { font-style: italic; color: rgba(255,255,255,0.6); }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+    .footer-links a:hover { color: var(--dorado-claro); }
+    .footer-bottom { color: rgba(255,255,255,0.2); font-size: 0.65rem; }
+
+    /* ─── WHATSAPP FLOTANTE ─── */
+    .wa-float {
+      position: fixed; bottom: 28px; left: 28px; z-index: 2000;
+      width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 6px 32px rgba(37,211,102,0.7), 0 0 0 12px rgba(37,211,102,0.08); }
+    }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+    .wa-tooltip {
+      position: absolute; left: 68px; white-space: nowrap;
+      background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px;
+      font-size: 0.72rem; border-radius: 4px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 3000;
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #fff; max-width: 480px; width: 100%; padding: 48px 40px; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 20px; font-size: 1.5rem; cursor: pointer; color: rgba(0,0,0,0.4); background: none; border: none; line-height: 1; }
+    .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--verde-oscuro); margin-bottom: 8px; }
+    .modal p { font-size: 0.8rem; color: rgba(0,0,0,0.5); margin-bottom: 24px; }
+    .modal-form-input { border-color: rgba(0,0,0,0.15); background: var(--crema); color: var(--negro); }
+
+    /* ─── INSTAGRAM ─── */
+    .ig-follow-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff; padding: 12px 28px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
+    }
+    .ig-follow-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 6px; margin-bottom: 40px;
+    }
+    .ig-item--tall { grid-row: span 2; }
+    .ig-item { position: relative; overflow: hidden; display: block; background: var(--verde-sage); }
+    .ig-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .ig-item:hover img { transform: scale(1.07); }
+    .ig-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,51,32,0.6);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .ig-item:hover .ig-overlay { opacity: 1; }
+    .ig-overlay span {
+      color: #fff; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      font-weight: 600; border: 1px solid rgba(255,255,255,0.6); padding: 8px 18px;
+    }
+    .ig-profile-card {
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+      background: #fff; border: 1px solid rgba(0,0,0,0.07); padding: 28px 36px;
+    }
+    .ig-avatar {
+      width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      border: 3px solid transparent;
+      background: linear-gradient(white,white) padding-box,
+                  linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888) border-box;
+    }
+    .ig-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ig-profile-info { flex: 1; min-width: 200px; }
+    .ig-handle { font-weight: 700; font-size: 0.95rem; color: var(--negro); margin-bottom: 6px; }
+    .ig-bio { font-size: 0.78rem; color: rgba(0,0,0,0.5); line-height: 1.6; margin-bottom: 14px; }
+    .ig-stats { display: flex; gap: 28px; }
+    .ig-stat { display: flex; flex-direction: column; }
+    .ig-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--verde-oscuro); line-height: 1; }
+    .ig-stat-label { font-size: 0.65rem; color: rgba(0,0,0,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+    .ig-follow-btn--card { margin-left: auto; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      #sobre { grid-template-columns: 1fr; gap: 48px; }
+      .sobre-badge { right: 0; bottom: -16px; }
+      .ubicacion-grid { grid-template-columns: 1fr; }
+      .comparador-cards { grid-template-columns: 1fr; }
+      .torneo-arena { grid-template-columns: 1fr; }
+      .torneo-vs { border-left: none; border-right: none; border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); padding: 24px; flex-direction: row; }
+      .masterplan-content { grid-template-columns: 1fr; }
+      .docs-grid { grid-template-columns: 1fr 1fr; }
+      .bene-grid { grid-template-columns: 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; gap: 48px; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .ig-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px 180px; }
+      .ig-item--tall { grid-row: span 1; }
+      .ig-follow-btn--card { margin-left: 0; margin-top: 16px; width: 100%; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 5%; }
+      .docs-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline, .btn-wa { width: 100%; max-width: 280px; text-align: center; justify-content: center; }
+      .marcador-grid { grid-template-columns: repeat(3, 1fr); }
+      .ig-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 140px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Edén <span>Parcelación</span></div>
+  <div class="nav-links">
+    <a href="#sobre">Proyecto</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#lotes">Lotes</a>
+    <a href="#comparador">Comparar</a>
+    <a href="#torneo">Torneo</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="https://wa.me/573138713090?text=Hola%2C%20quiero%20información%20sobre%20los%20lotes%20disponibles%20en%20Parcelación%20El%20Edén" target="_blank" class="nav-cta">WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rionegro, Antioquia</div>
+    <h1 class="hero-title">
+      El regreso al <em>Edén</em><br>es tu mejor inversión
+    </h1>
+    <p class="hero-subtitle">
+      13 lotes exclusivos en parcelación cerrada. Naturaleza, seguridad y<br>
+      alta valorización a 15 minutos del Aeropuerto José María Córdova.
+    </p>
+    <div class="hero-btns">
+      <a href="#lotes" class="btn-primary">Ver Lotes Disponibles</a>
+      <a href="#contacto" class="btn-outline">Agendar Visita</a>
+      <a href="https://wa.me/573138713090?text=Hola%2C%20quiero%20información%20sobre%20los%20lotes%20disponibles%20en%20Parcelación%20El%20Edén" target="_blank" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- SOBRE EL PROYECTO -->
+<section id="sobre">
+  <div class="sobre-img-wrap">
+    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&q=80" alt="Parcelación El Edén" class="sobre-img">
+    <div class="sobre-badge">
+      <span class="badge-num">13</span>
+      <span class="badge-label">Lotes Exclusivos</span>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Sobre el Proyecto</div>
+    <h2 class="section-title">Un patrimonio<br>en plena <em>naturaleza</em></h2>
+    <p class="sobre-desc">
+      Parcelación El Edén nace para quienes buscan más que un lote: una inversión segura, 
+      un estilo de vida campestre y la tranquilidad de un entorno natural privilegiado. 
+      Ubicada en la vereda Mampuesto de Rionegro, en el corazón del Oriente Antioqueño, 
+      es una oportunidad única de crecer patrimonialmente en una de las zonas con mayor 
+      valorización de Colombia.
+    </p>
+    <ul class="sobre-bullets">
+      <li><span class="bullet-dot"></span><span><strong>Parcelación en unidad cerrada</strong> con portón de seguridad y áreas comunes privadas exclusivas para propietarios</span></li>
+      <li><span class="bullet-dot"></span><span><strong>Lotes desde 2.200 m²</strong> con matrícula inmobiliaria individual desde el primer día</span></li>
+      <li><span class="bullet-dot"></span><span><strong>Vías pavimentadas</strong> con acceso en cualquier tipo de vehículo</span></li>
+      <li><span class="bullet-dot"></span><span><strong>Todos los servicios:</strong> energía, gas natural, acueducto veredal, alcantarillado, fibra óptica y alumbrado público</span></li>
+      <li><span class="bullet-dot"></span><span><strong>Trato directo con el propietario,</strong> sin intermediarios ni comisiones de terceros</span></li>
+      <li><span class="bullet-dot"></span><span><strong>Opción de construcción</strong> con nuestra constructora aliada de confianza</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div style="max-width:600px; margin: 0 auto; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Infraestructura</div>
+    <h2 class="section-title">Todo listo para<br><em>construir tu sueño</em></h2>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card"><div class="servicio-icon">⚡</div><h3>Energía</h3><p>Red eléctrica instalada en todo el proyecto</p></div>
+    <div class="servicio-card"><div class="servicio-icon">🔥</div><h3>Gas Natural</h3><p>Conexión de gas natural disponible</p></div>
+    <div class="servicio-card"><div class="servicio-icon">💧</div><h3>Acueducto</h3><p>Acueducto veredal y alcantarillado</p></div>
+    <div class="servicio-card"><div class="servicio-icon">🌐</div><h3>Fibra Óptica</h3><p>Internet de alta velocidad por fibra óptica</p></div>
+    <div class="servicio-card"><div class="servicio-icon">🛣️</div><h3>Vías Pavimentadas</h3><p>Acceso fácil en todo tipo de vehículo</p></div>
+    <div class="servicio-card"><div class="servicio-icon">🔒</div><h3>Seguridad</h3><p>Portón de acceso controlado 24/7</p></div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="ubicacion-grid">
+    <div class="ubicacion-text">
+      <div class="section-label">Localización</div>
+      <h2 class="section-title">En el corazón del<br><em>Oriente Antioqueño</em></h2>
+      <p style="font-size:0.9rem;line-height:1.8;color:rgba(0,0,0,0.6);margin-bottom:8px;">
+        Vereda Mampuesto, Rionegro — una de las zonas de mayor proyección y 
+        valorización campestre de Antioquia. Conectado con todo, sin alejarse de la naturaleza.
+      </p>
+      <div class="distancias">
+        <div class="distancia-item">
+          <span class="dist-icon">✈️</span>
+          <div class="dist-info"><h4>Aeropuerto José María Córdova</h4><span>A solo 15 minutos</span></div>
+        </div>
+        <div class="distancia-item">
+          <span class="dist-icon">🏙️</span>
+          <div class="dist-info"><h4>Centro de Medellín</h4><span>A solo 28 minutos</span></div>
+        </div>
+        <div class="distancia-item">
+          <span class="dist-icon">🛣️</span>
+          <div class="dist-info"><h4>Autopista Medellín – Bogotá</h4><span>A solo 5 minutos</span></div>
+        </div>
+        <div class="distancia-item">
+          <span class="dist-icon">🏘️</span>
+          <div class="dist-info"><h4>Rionegro (centro urbano)</h4><span>A pocos minutos</span></div>
+        </div>
+        <div class="distancia-item">
+          <span class="dist-icon">🌿</span>
+          <div class="dist-info"><h4>Zona de alta valorización campestre</h4><span>Oriente Antioqueño en auge</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d-75.3745!3d6.1543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4683e0a7b1a28d%3A0x6e1c1c1c1c1c1c1c!2sRionegro%2C%20Antioquia!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco&q=vereda+mampuesto+rionegro+antioquia"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-label">📍 Vereda Mampuesto, Rionegro, Antioquia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOTES DISPONIBLES -->
+<section id="lotes">
+  <div class="lotes-header">
+    <div>
+      <div class="section-label">Portafolio</div>
+      <h2 class="section-title" style="margin-bottom:0;">Lotes <em>disponibles</em></h2>
+    </div>
+    <div class="filtros">
+      <button class="filtro-btn active" onclick="filtrar('todos',this)">Todos</button>
+      <button class="filtro-btn" onclick="filtrar('disponible',this)">Disponibles</button>
+      <button class="filtro-btn" onclick="filtrar('vendido',this)">Vendidos</button>
+    </div>
+  </div>
+  <div class="lotes-grid" id="lotes-grid"></div>
+</section>
+
+<!-- COMPARADOR -->
+<section id="comparador">
+  <div class="section-label" style="color:var(--dorado-claro);">Análisis de Inversión</div>
+  <h2 class="section-title">Compara y elige tu<br><em>mejor oportunidad</em></h2>
+  <div class="comparador-cards">
+    <div class="comp-card">
+      <span class="comp-tag">💰 Mejor Precio</span>
+      <div class="comp-lote-num">L11</div>
+      <div class="comp-label">Lote 11</div>
+      <div class="comp-row"><span class="comp-key">Área</span><span class="comp-val">2.302 m²</span></div>
+      <div class="comp-row"><span class="comp-key">Precio</span><span class="comp-val highlight">$415.000.000</span></div>
+      <div class="comp-row"><span class="comp-key">Precio/m²</span><span class="comp-val">$180.278</span></div>
+      <div class="comp-row"><span class="comp-key">Estado</span><span class="comp-val" style="color:#4a8c5c;">✓ Disponible</span></div>
+      <div class="comp-row"><span class="comp-key">Topografía</span><span class="comp-val">Semiplano</span></div>
+      <div class="comp-row"><span class="comp-key">Potencial</span><span class="comp-val highlight">⭐⭐⭐⭐</span></div>
+    </div>
+    <div class="comp-card featured">
+      <span class="comp-tag">🔥 Mejor Inversión</span>
+      <div class="comp-lote-num">L6</div>
+      <div class="comp-label">Lote 6</div>
+      <div class="comp-row"><span class="comp-key">Área</span><span class="comp-val">3.446 m²</span></div>
+      <div class="comp-row"><span class="comp-key">Precio</span><span class="comp-val highlight">$620.000.000</span></div>
+      <div class="comp-row"><span class="comp-key">Precio/m²</span><span class="comp-val">$179.921</span></div>
+      <div class="comp-row"><span class="comp-key">Estado</span><span class="comp-val" style="color:#4a8c5c;">✓ Disponible</span></div>
+      <div class="comp-row"><span class="comp-key">Topografía</span><span class="comp-val">Plano</span></div>
+      <div class="comp-row"><span class="comp-key">Potencial</span><span class="comp-val highlight">⭐⭐⭐⭐⭐</span></div>
+    </div>
+    <div class="comp-card">
+      <span class="comp-tag">🌿 Mayor Área</span>
+      <div class="comp-lote-num">L4</div>
+      <div class="comp-label">Lote 4</div>
+      <div class="comp-row"><span class="comp-key">Área</span><span class="comp-val">3.892 m²</span></div>
+      <div class="comp-row"><span class="comp-key">Precio</span><span class="comp-val highlight">$700.000.000</span></div>
+      <div class="comp-row"><span class="comp-key">Precio/m²</span><span class="comp-val">$179.806</span></div>
+      <div class="comp-row"><span class="comp-key">Estado</span><span class="comp-val" style="color:#4a8c5c;">✓ Disponible</span></div>
+      <div class="comp-row"><span class="comp-key">Topografía</span><span class="comp-val">Plano</span></div>
+      <div class="comp-row"><span class="comp-key">Potencial</span><span class="comp-val highlight">⭐⭐⭐⭐⭐</span></div>
+    </div>
+  </div>
+  <div class="comp-cta">
+    <a href="https://wa.me/573138713090?text=Hola%2C%20quiero%20asesoría%20sobre%20cuál%20lote%20elegir%20en%20Parcelación%20El%20Edén" target="_blank" class="btn-primary" style="font-size:0.8rem;">
+      👉 Quiero asesoría sobre cuál elegir
+    </a>
+  </div>
+</section>
+
+<!-- TORNEO DE LOTES -->
+<section id="torneo">
+  <div class="section-label">Elige tu favorito</div>
+  <h2 class="section-title">Torneo de <em>Lotes</em></h2>
+  <p class="torneo-subtitle">
+    Compara dos lotes cara a cara y vota por el que más te gusta. 
+    El marcador acumula las preferencias para ayudarte a decidir mejor.
+  </p>
+
+  <div class="torneo-arena">
+    <!-- SLOT A -->
+    <div class="torneo-slot" id="slot-a">
+      <img class="slot-img" src="" alt="Lote A">
+      <div class="slot-num" id="slot-a-num">L?</div>
+      <div class="slot-label">Lote</div>
+      <div class="slot-area" id="slot-a-area">— m²</div>
+      <div class="slot-precio" id="slot-a-precio">—</div>
+      <div class="slot-m2" id="slot-a-m2"></div>
+      <div class="slot-votos-bar"><div class="slot-votos-fill" id="slot-a-fill"></div></div>
+      <div class="slot-votos-num" id="slot-a-votos">0 votos · 0%</div>
+      <button class="btn-votar" id="btn-votar-a" onclick="votar('a')">✓ Elegir este</button>
+    </div>
+
+    <!-- VS -->
+    <div class="torneo-vs">
+      <div class="vs-text">VS</div>
+      <div class="vs-ronda" id="vs-ronda">Ronda 1</div>
+      <button class="vs-skip" onclick="saltarDuelo()">Saltar →</button>
+    </div>
+
+    <!-- SLOT B -->
+    <div class="torneo-slot" id="slot-b">
+      <img class="slot-img" src="" alt="Lote B">
+      <div class="slot-num" id="slot-b-num">L?</div>
+      <div class="slot-label">Lote</div>
+      <div class="slot-area" id="slot-b-area">— m²</div>
+      <div class="slot-precio" id="slot-b-precio">—</div>
+      <div class="slot-m2" id="slot-b-m2"></div>
+      <div class="slot-votos-bar"><div class="slot-votos-fill" id="slot-b-fill"></div></div>
+      <div class="slot-votos-num" id="slot-b-votos">0 votos · 0%</div>
+      <button class="btn-votar" id="btn-votar-b" onclick="votar('b')">✓ Elegir este</button>
+    </div>
+  </div>
+
+  <!-- MARCADOR -->
+  <div class="torneo-footer">
+    <div class="marcador-titulo">Marcador acumulado</div>
+    <div class="marcador-grid" id="marcador-grid"></div>
+  </div>
+
+  <!-- BANNER GANADOR -->
+  <div class="torneo-ganador-banner" id="torneo-ganador-banner">
+    <div class="banner-corona">🏆</div>
+    <div class="banner-titulo">¡<span id="banner-lote">Lote ?</span> lidera el torneo!</div>
+    <div class="banner-sub">
+      <span id="banner-area">— m²</span> · <span id="banner-precio">—</span><br>
+      <span id="banner-pct"></span>
+    </div>
+    <a href="#" class="btn-wa" id="btn-banner-wa" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultar este lote por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- MASTERPLAN -->
+<section id="masterplan">
+  <div class="section-label">Plano General</div>
+  <h2 class="section-title">Master <em>Plan</em></h2>
+  <div class="masterplan-content">
+    <div class="masterplan-img">
+      <div style="text-align:center;padding:40px;">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--verde-sage);font-style:italic;">Plano del Proyecto</p>
+        <p style="font-size:0.75rem;color:rgba(0,0,0,0.3);margin-top:12px;">Imagen del Master Plan disponible en el brochure descargable</p>
+        <a href="#documentos" class="btn-primary" style="margin-top:20px;display:inline-block;font-size:0.68rem;">Descargar Brochure</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.88rem;line-height:1.8;color:rgba(0,0,0,0.6);margin-bottom:32px;">
+        13 lotes cuidadosamente trazados en armonía con el paisaje natural de la vereda Mampuesto. 
+        Cada lote está diseñado para maximizar la privacidad, la vista y el aprovechamiento del terreno.
+      </p>
+      <div class="masterplan-leyenda">
+        <div class="leyenda-item"><div class="leyenda-dot" style="background:#4a8c5c;"></div><span>Lotes disponibles (9 unidades)</span></div>
+        <div class="leyenda-item"><div class="leyenda-dot" style="background:#c9a84c;opacity:0.5;"></div><span>Lotes vendidos (4 unidades)</span></div>
+        <div class="leyenda-item"><div class="leyenda-dot" style="background:#8aab80;"></div><span>Zonas verdes y áreas comunes</span></div>
+        <div class="leyenda-item"><div class="leyenda-dot" style="background:#8b6347;"></div><span>Vías internas pavimentadas</span></div>
+        <div class="leyenda-item"><div class="leyenda-dot" style="background:#1a3320;"></div><span>Portón de seguridad y portería</span></div>
+      </div>
+      <div style="margin-top:36px;padding:20px;background:var(--crema);border-left:3px solid var(--dorado);">
+        <p style="font-size:0.8rem;color:var(--gris-texto);line-height:1.7;">
+          <strong>Área total del proyecto:</strong> ~40.000 m² | <strong>13 lotes</strong> desde 2.302 m² hasta 3.892 m²<br>
+          Cada lote incluye explanación y valla viva.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section id="documentos">
+  <div class="section-label">Descargas</div>
+  <h2 class="section-title">Documentación <em>oficial</em></h2>
+  <div class="docs-grid">
+    <div class="doc-card">
+      <div class="doc-icon">📋</div>
+      <h3>Brochure Oficial</h3>
+      <p>Presentación completa del proyecto: ubicación, lotes, precios, infra­estructura y condiciones de inversión.</p>
+      <button class="btn-doc" onclick="abrirModal('brochure')">Solicitar Brochure</button>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">🗺️</div>
+      <h3>Planos y Áreas</h3>
+      <p>Plano detallado con la numeración, áreas exactas y distribución de cada uno de los 13 lotes del proyecto.</p>
+      <button class="btn-doc" onclick="abrirModal('planos')">Solicitar Planos</button>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">💰</div>
+      <h3>Lista de Precios</h3>
+      <p>Tabla actualizada con precios por lote, precio por m² y disponibilidad. Información directa y transparente.</p>
+      <button class="btn-doc" onclick="abrirModal('precios')">Solicitar Precios</button>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios">
+  <div class="section-label" style="color:var(--dorado-claro);">Por qué invertir</div>
+  <h2 class="section-title">Cuatro razones para<br>invertir en <em>El Edén</em></h2>
+  <div class="bene-grid">
+    <div class="bene-card">
+      <div class="bene-num">01</div>
+      <h3>Alta Valorización Garantizada</h3>
+      <p>El Oriente Antioqueño es la zona de mayor crecimiento inmobiliario de Colombia. La proximidad al aeropuerto y a la autopista Medellín–Bogotá posiciona este sector como uno de los más codiciados para inversión campestre.</p>
+    </div>
+    <div class="bene-card">
+      <div class="bene-num">02</div>
+      <h3>Inversión Segura con Escritura</h3>
+      <p>Cada lote se entrega con matrícula inmobiliaria individual. Trato directo con el propietario, sin intermediarios. Tu inversión está respaldada por documentación legal desde el primer día.</p>
+    </div>
+    <div class="bene-card">
+      <div class="bene-num">03</div>
+      <h3>Entrada Accesible y Financiamiento</h3>
+      <p>Accede a una de las mejores inversiones del Oriente Antioqueño con condiciones de financiamiento flexibles. Hablemos de opciones que se adapten a tu capacidad de inversión.</p>
+    </div>
+    <div class="bene-card">
+      <div class="bene-num">04</div>
+      <h3>Calidad de Vida + Patrimonio</h3>
+      <p>No solo inviertes en metros cuadrados: inviertes en un estilo de vida campestre con aire puro, seguridad, tranquilidad y todos los servicios modernos. El patrimonio que tu familia merece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div style="text-align:center;margin-bottom:52px;">
+    <div class="section-label" style="justify-content:center;">Lo que dicen</div>
+    <h2 class="section-title" style="color:var(--verde-oscuro);">Nuestros <em>clientes hablan</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"El proceso fue transparente desde el primer día. La ubicación es inmejorable y ya veo cómo valoriza mes a mes. Mejor decisión de inversión que he tomado."</p>
+      <div class="test-autor">
+        <div class="test-avatar">C</div>
+        <div><h4>Carlos M.</h4><span>Propietario, Lote 3</span></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Me enamoré del paisaje desde la primera visita. La parcelación está muy bien proyectada, con todo lo necesario para construir cómodamente. 100% recomendado."</p>
+      <div class="test-autor">
+        <div class="test-avatar">A</div>
+        <div><h4>Andrea P.</h4><span>Propietaria, Lote 5</span></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Lo que más valoro es que el trato es directo con los dueños. Sin comisiones ocultas, con toda la legalidad en orden. Un proyecto serio y de alto nivel."</p>
+      <div class="test-autor">
+        <div class="test-avatar">R</div>
+        <div><h4>Ricardo F.</h4><span>Propietario, Lote 7</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label" style="color:var(--dorado-claro);">Hablemos</div>
+  <h2 class="section-title">Agenda tu visita<br>o solicita <em>información</em></h2>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <p>Estamos para ayudarte a encontrar el lote ideal. Contáctanos y uno de nuestros asesores te acompañará en todo el proceso, sin presiones.</p>
+      <div class="contacto-dato">
+        <span class="ci-icon">📱</span>
+        <div class="ci-text"><h4>WhatsApp y Teléfono</h4><span>+57 313 871 30 90</span></div>
+      </div>
+      <div class="contacto-dato">
+        <span class="ci-icon">📧</span>
+        <div class="ci-text"><h4>Correo electrónico</h4><span>nanditor_2000@hotmail.com</span></div>
+      </div>
+      <div class="contacto-dato">
+        <span class="ci-icon">📍</span>
+        <div class="ci-text"><h4>Ubicación</h4><span>Vereda Mampuesto, Rionegro, Antioquia</span></div>
+      </div>
+      <div class="contacto-dato">
+        <span class="ci-icon">📸</span>
+        <div class="ci-text"><h4>Instagram</h4><span>@paraisoeden_ant</span></div>
+      </div>
+      <div style="margin-top:36px;">
+        <a href="https://wa.me/573138713090?text=Hola%2C%20quiero%20información%20sobre%20los%20lotes%20disponibles%20en%20Parcelación%20El%20Edén" target="_blank" class="btn-wa" style="display:inline-flex;padding:16px 36px;font-size:0.8rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Escribir por WhatsApp ahora
+        </a>
+      </div>
+    </div>
+    <form class="contacto-form" onsubmit="enviarFormulario(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Nombre completo" class="form-input" required>
+        <input type="tel" placeholder="Teléfono / WhatsApp" class="form-input" required>
+      </div>
+      <input type="email" placeholder="Correo electrónico" class="form-input">
+      <select class="form-input">
+        <option value="" disabled selected>¿Qué te interesa?</option>
+        <option>Información general del proyecto</option>
+        <option>Ver lotes disponibles</option>
+        <option>Agendar visita al proyecto</option>
+        <option>Opciones de financiamiento</option>
+        <option>Hablar con un asesor</option>
+      </select>
+      <textarea placeholder="Cuéntanos más sobre tu interés o consulta..." class="form-input"></textarea>
+      <button type="submit" class="btn-enviar">Solicitar Información →</button>
+    </form>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram" style="background:var(--crema);padding:96px 6%;">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:52px;">
+    <div>
+      <div class="section-label">Síguenos</div>
+      <h2 class="section-title" style="margin-bottom:0;">Nuestra comunidad<br>en <em>Instagram</em></h2>
+    </div>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-follow-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Seguir @paraisoeden_ant
+    </a>
+  </div>
+  <div class="ig-grid">
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item ig-item--tall">
+      <img src="https://drive.google.com/uc?export=view&id=1Ol6mfzG4szyJwYkEId4iU5HmpyV81L3T" alt="El Edén" onerror="this.src='https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=1PHla7nO3qx00hAXqsYVKQtCyWomN_rvz" alt="Lote 2" onerror="this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=1chFp7Avn3HGuDMZ2oD_2gvBmiL9HqiRt" alt="Lote 3" onerror="this.src='https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=11AXtHJBZu4QIB407NOXM4ioOoD-BOG-S" alt="Lote 4" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=1GKu9yorHLFignKkA7cl7ELAn-mJZ06tk" alt="Lote 5" onerror="this.src='https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=1_JTgZzFirXdPlRMnSru9umCJ7zUAHPL3" alt="Lote 6" onerror="this.src='https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+    <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-item">
+      <img src="https://drive.google.com/uc?export=view&id=1MeJf9WDeuuxTTm2-jpQRm9J9X3Ubpjfv" alt="Lote 7" onerror="this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=70'">
+      <div class="ig-overlay"><span>Ver en Instagram</span></div>
+    </a>
+  </div>
+  <a href="https://www.instagram.com/paraisoeden_ant" target="_blank" class="ig-follow-btn ig-follow-btn--card">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    Seguir en Instagram
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Edén <span>Parcelación</span></div>
+  <div class="footer-links">
+    <a href="#sobre">Proyecto</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#lotes">Lotes</a>
+    <a href="#comparador">Comparador</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="footer-bottom">© 2025 Parcelación El Edén · Rionegro, Antioquia</div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/573138713090?text=Hola%2C%20quiero%20información%20sobre%20los%20lotes%20disponibles%20en%20Parcelación%20El%20Edén" target="_blank" class="wa-float">
+  <span class="wa-tooltip">¡Escríbenos ahora!</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MODAL DOCUMENTOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="cerrarModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="cerrarModalBtn()">×</button>
+    <h3 id="modal-title">Documento</h3>
+    <p>Déjanos tus datos y te enviamos el documento por WhatsApp de inmediato.</p>
+    <form onsubmit="enviarDescarga(event)" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="text" placeholder="Nombre completo" class="form-input modal-form-input" style="border-color:rgba(0,0,0,0.15);background:var(--crema);color:var(--negro);" required>
+      <input type="tel" placeholder="Teléfono / WhatsApp" class="form-input modal-form-input" style="border-color:rgba(0,0,0,0.15);background:var(--crema);color:var(--negro);" required>
+      <button type="submit" class="btn-enviar" style="background:var(--verde-oscuro);color:#fff;">Enviar por WhatsApp →</button>
+    </form>
+  </div>
+</div>
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+  // ─── DATOS ───
+  const FOTOS_LOTES = {
+    1:  'https://drive.google.com/uc?export=view&id=1dMJwnFHtcWuQim6S_yGGRPGcdqejEwA2',
+    2:  'https://drive.google.com/uc?export=view&id=1PHla7nO3qx00hAXqsYVKQtCyWomN_rvz',
+    3:  'https://drive.google.com/uc?export=view&id=1chFp7Avn3HGuDMZ2oD_2gvBmiL9HqiRt',
+    4:  'https://drive.google.com/uc?export=view&id=11AXtHJBZu4QIB407NOXM4ioOoD-BOG-S',
+    5:  'https://drive.google.com/uc?export=view&id=1GKu9yorHLFignKkA7cl7ELAn-mJZ06tk',
+    6:  'https://drive.google.com/uc?export=view&id=1_JTgZzFirXdPlRMnSru9umCJ7zUAHPL3',
+    7:  'https://drive.google.com/uc?export=view&id=1MeJf9WDeuuxTTm2-jpQRm9J9X3Ubpjfv',
+    8:  'https://drive.google.com/uc?export=view&id=1XjGqEglwVJF51NJvi0nu6_w9RM1DYPsZ',
+    9:  'https://drive.google.com/uc?export=view&id=1lv80IooUPYQRbvQtXbTlwXySOqmRsG_b',
+    10: 'https://drive.google.com/uc?export=view&id=1tb8T9dMic81Aa4EScbcnwc4mbarIABtO',
+    11: 'https://drive.google.com/uc?export=view&id=1IqREXPT8CpbonVh33pYoqPDb5V0RkPXT',
+    12: 'https://drive.google.com/uc?export=view&id=1mgoENeVq0RnbDelKfvhCtWIG-wntUYNwm',
+    13: 'https://drive.google.com/uc?export=view&id=13qtxBxxnuphlpHndrYglwXQjDLDe_oRU',
+  };
+
+  const PAISAJES = [
+    'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=70',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=70',
+    'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=600&q=70',
+    'https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=70',
+    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=70',
+  ];
+
+  const LOTES = [
+    { num: 1,  area: 4536, precio: null,      estado: 'vendido' },
+    { num: 2,  area: 3051, precio: 550000000, estado: 'disponible' },
+    { num: 3,  area: 2697, precio: 490000000, estado: 'disponible' },
+    { num: 4,  area: 3892, precio: 700000000, estado: 'disponible' },
+    { num: 5,  area: 2414, precio: 440000000, estado: 'disponible' },
+    { num: 6,  area: 3446, precio: 620000000, estado: 'disponible' },
+    { num: 7,  area: 2814, precio: 510000000, estado: 'disponible' },
+    { num: 8,  area: 2453, precio: null,      estado: 'vendido' },
+    { num: 9,  area: 2784, precio: null,      estado: 'vendido' },
+    { num: 10, area: 2582, precio: null,      estado: 'vendido' },
+    { num: 11, area: 2302, precio: 415000000, estado: 'disponible' },
+    { num: 12, area: 2449, precio: 440000000, estado: 'disponible' },
+    { num: 13, area: 3108, precio: 560000000, estado: 'disponible' }
+  ];
+
+  const LOTES_DISPONIBLES = LOTES.filter(l => l.estado === 'disponible');
+
+  // ─── UTILS ───
+  function formatCOP(num) {
+    return '$' + num.toLocaleString('es-CO');
+  }
+  function fotoLote(numLote, idx) {
+    return FOTOS_LOTES[numLote] || PAISAJES[idx % PAISAJES.length];
+  }
+  function fotoPorIdx(idx) {
+    const lote = LOTES_DISPONIBLES[idx];
+    return lote ? fotoLote(lote.num, idx) : PAISAJES[idx % PAISAJES.length];
+  }
+
+  // ─── GALERÍA DE LOTES ───
+  function renderLotes(filtro) {
+    const grid = document.getElementById('lotes-grid');
+    const datos = filtro === 'todos' ? LOTES : LOTES.filter(l => l.estado === filtro);
+    grid.innerHTML = datos.map((l, i) => {
+      const pm2 = l.precio ? Math.round(l.precio / l.area).toLocaleString('es-CO') : '—';
+      const waMsg = encodeURIComponent(
+        `Hola, estoy interesado en el Lote ${l.num} (${l.area.toLocaleString('es-CO')} m²) de Parcelación El Edén. ¿Pueden darme más información?`
+      );
+      return `
+        <div class="lote-card" data-estado="${l.estado}">
+          <div class="lote-img">
+            <img src="${fotoLote(l.num, i)}" alt="Lote ${l.num}" loading="lazy" onerror="this.src='${PAISAJES[i % PAISAJES.length]}'">
+            <span class="lote-estado estado-${l.estado}">${l.estado === 'disponible' ? '✓ Disponible' : '● Vendido'}</span>
+          </div>
+          <div class="lote-body">
+            <div class="lote-num">Lote ${String(l.num).padStart(2, '0')}</div>
+            <div class="lote-area">${l.area.toLocaleString('es-CO')} <span>m²</span></div>
+            <div class="lote-m2">Precio por m²: ${l.precio ? '$' + pm2 : '—'}</div>
+            <div class="lote-precio ${l.estado === 'vendido' ? 'vendido' : ''}">${l.precio ? formatCOP(l.precio) : 'VENDIDO'}</div>
+            ${l.estado === 'disponible' ? `
+            <div class="lote-actions">
+              <button class="btn-lote-detail" onclick="verDetalle(${l.num}, ${l.area}, ${l.precio})">Ver Detalle</button>
+              <a href="https://wa.me/573138713090?text=${waMsg}" target="_blank" class="btn-lote-wa">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Cotizar
+              </a>
+            </div>` : `<div style="padding:10px;background:rgba(0,0,0,0.04);text-align:center;font-size:0.72rem;color:rgba(0,0,0,0.35);letter-spacing:0.1em;">LOTE NO DISPONIBLE</div>`}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filtrar(filtro, btn) {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLotes(filtro);
+  }
+
+  function verDetalle(num, area, precio) {
+    const msg = encodeURIComponent(
+      `Hola, quiero ver el detalle y cotizar el Lote ${num} (${area.toLocaleString('es-CO')} m² – ${formatCOP(precio)}) de Parcelación El Edén.`
+    );
+    window.open(`https://wa.me/573138713090?text=${msg}`, '_blank');
+  }
+
+  // ─── TORNEO DE LOTES ───
+  const torneoState = {
+    votos: {},
+    cola: [],
+    ronda: 1,
+    yaVoto: false
+  };
+
+  function inicializarTorneo() {
+    LOTES_DISPONIBLES.forEach(l => { torneoState.votos[l.num] = 0; });
+    generarCola();
+    mostrarDuelo();
+    actualizarMarcador();
+  }
+
+  function generarCola() {
+    const indices = LOTES_DISPONIBLES.map((_, i) => i);
+    const mezclados = indices.sort(() => Math.random() - 0.5);
+    torneoState.cola = [];
+    for (let i = 0; i < mezclados.length - 1; i += 2) {
+      torneoState.cola.push([mezclados[i], mezclados[i + 1]]);
+    }
+    if (mezclados.length % 2 !== 0) {
+      torneoState.cola.push([mezclados[mezclados.length - 1], mezclados[0]]);
+    }
+    torneoState.ronda++;
+  }
+
+  function mostrarDuelo() {
+    if (torneoState.cola.length === 0) generarCola();
+    const [idxA, idxB] = torneoState.cola[0];
+    const loteA = LOTES_DISPONIBLES[idxA];
+    const loteB = LOTES_DISPONIBLES[idxB];
+    const votosA = torneoState.votos[loteA.num];
+    const votosB = torneoState.votos[loteB.num];
+    const totalVotos = votosA + votosB;
+
+    actualizarSlot('slot-a', loteA, idxA, votosA, totalVotos);
+    actualizarSlot('slot-b', loteB, idxB, votosB, totalVotos);
+
+    document.getElementById('vs-ronda').textContent =
+      `Ronda ${torneoState.ronda} · Duelo ${Math.max(1, (LOTES_DISPONIBLES.length / 2) - torneoState.cola.length + 1)} de ${Math.floor(LOTES_DISPONIBLES.length / 2)}`;
+
+    torneoState.yaVoto = false;
+    document.getElementById('btn-votar-a').disabled = false;
+    document.getElementById('btn-votar-b').disabled = false;
+    document.querySelectorAll('.torneo-slot').forEach(s => s.classList.remove('ganador', 'perdedor'));
+  }
+
+  function actualizarSlot(slotId, lote, idx, votos, totalVotos) {
+    const pct = totalVotos > 0 ? Math.round((votos / totalVotos) * 100) : 0;
+    const el = document.getElementById(slotId);
+    if (!el) return;
+    const img = el.querySelector('.slot-img');
+    img.src = fotoPorIdx(idx);
+    img.onerror = function(){ this.src = PAISAJES[idx % PAISAJES.length]; };
+    el.querySelector('.slot-num').textContent = `L${lote.num}`;
+    el.querySelector('.slot-area').textContent = `${lote.area.toLocaleString('es-CO')} m²`;
+    el.querySelector('.slot-precio').textContent = lote.precio ? formatCOP(lote.precio) : '—';
+    el.querySelector('.slot-m2').textContent = lote.precio
+      ? `$${Math.round(lote.precio / lote.area).toLocaleString('es-CO')}/m²` : '';
+    el.querySelector('.slot-votos-fill').style.width = pct + '%';
+    el.querySelector('.slot-votos-num').textContent = `${votos} voto${votos !== 1 ? 's' : ''} · ${pct}%`;
+  }
+
+  function votar(slot) {
+    if (torneoState.yaVoto) return;
+    torneoState.yaVoto = true;
+    const [idxA, idxB] = torneoState.cola[0];
+    const loteGanador = slot === 'a' ? LOTES_DISPONIBLES[idxA] : LOTES_DISPONIBLES[idxB];
+    torneoState.votos[loteGanador.num]++;
+
+    const votosA = torneoState.votos[LOTES_DISPONIBLES[idxA].num];
+    const votosB = torneoState.votos[LOTES_DISPONIBLES[idxB].num];
+    const total = votosA + votosB;
+    actualizarSlot('slot-a', LOTES_DISPONIBLES[idxA], idxA, votosA, total);
+    actualizarSlot('slot-b', LOTES_DISPONIBLES[idxB], idxB, votosB, total);
+
+    document.getElementById('slot-' + slot).classList.add('ganador');
+    document.getElementById('slot-' + (slot === 'a' ? 'b' : 'a')).classList.add('perdedor');
+    document.getElementById('btn-votar-a').disabled = true;
+    document.getElementById('btn-votar-b').disabled = true;
+
+    actualizarMarcador();
+
+    setTimeout(() => {
+      torneoState.cola.shift();
+      if (torneoState.cola.length === 0) generarCola();
+      mostrarDuelo();
+      actualizarMarcador();
+    }, 1400);
+  }
+
+  function saltarDuelo() {
+    if (torneoState.cola.length > 1) {
+      torneoState.cola.shift();
+    } else {
+      torneoState.cola = [];
+      generarCola();
+    }
+    mostrarDuelo();
+  }
+
+  function actualizarMarcador() {
+    const marcadorGrid = document.getElementById('marcador-grid');
+    if (!marcadorGrid) return;
+    const ordenados = [...LOTES_DISPONIBLES].sort((a, b) => torneoState.votos[b.num] - torneoState.votos[a.num]);
+    const maxVotos = torneoState.votos[ordenados[0].num] || 1;
+    const totalVotosGlobal = Object.values(torneoState.votos).reduce((s, v) => s + v, 0);
+
+    marcadorGrid.innerHTML = ordenados.map((l, i) => {
+      const v = torneoState.votos[l.num];
+      const pct = Math.round((v / maxVotos) * 100);
+      const esLider = i === 0 && v > 0;
+      return `
+        <div class="marcador-item ${esLider ? 'lider' : ''}">
+          <div class="marcador-lote">${esLider ? '🏆 ' : ''}Lote ${l.num}</div>
+          <div class="marcador-puntaje">${v}</div>
+          <div class="marcador-barra"><div class="marcador-barra-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    }).join('');
+
+    const banner = document.getElementById('torneo-ganador-banner');
+    if (banner && totalVotosGlobal >= 5 && ordenados[0]) {
+      const ganador = ordenados[0];
+      const v = torneoState.votos[ganador.num];
+      const pct = totalVotosGlobal > 0 ? Math.round((v / totalVotosGlobal) * 100) : 0;
+      banner.classList.add('visible');
+      document.getElementById('banner-lote').textContent = `Lote ${ganador.num}`;
+      document.getElementById('banner-area').textContent = `${ganador.area.toLocaleString('es-CO')} m²`;
+      document.getElementById('banner-precio').textContent = ganador.precio ? formatCOP(ganador.precio) : '—';
+      document.getElementById('banner-pct').textContent = `${pct}% de preferencia con ${v} votos`;
+      const waMsg = encodeURIComponent(
+        `Hola, el Lote ${ganador.num} ganó en el torneo con ${pct}% de votos. Quiero más información sobre este lote.`
+      );
+      document.getElementById('btn-banner-wa').href = `https://wa.me/573138713090?text=${waMsg}`;
+    }
+  }
+
+  // ─── MODAL DOCUMENTOS ───
+  let docActual = '';
+
+  function abrirModal(tipo) {
+    docActual = tipo;
+    const titulos = { brochure: 'Brochure Oficial', planos: 'Planos y Áreas', precios: 'Lista de Precios' };
+    document.getElementById('modal-title').textContent = titulos[tipo] || 'Documento';
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function cerrarModal(e) {
+    if (e.target === document.getElementById('modal-overlay')) {
+      document.getElementById('modal-overlay').classList.remove('open');
+    }
+  }
+
+  function cerrarModalBtn() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function enviarDescarga(e) {
+    e.preventDefault();
+    const nombre = e.target.querySelector('input[type="text"]').value;
+    const tel = e.target.querySelector('input[type="tel"]').value;
+    const label = docActual === 'brochure' ? 'Brochure Oficial' : docActual === 'planos' ? 'Plano del Proyecto' : 'Lista de Precios';
+    const msg = encodeURIComponent(`Hola, soy ${nombre}. Solicito el ${label} de Parcelación El Edén. Mi teléfono es ${tel}.`);
+    window.open(`https://wa.me/573138713090?text=${msg}`, '_blank');
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  // ─── FORMULARIO DE CONTACTO ───
+  function enviarFormulario(e) {
+    e.preventDefault();
+    const nombre = e.target.querySelector('input[type="text"]').value;
+    const tel = e.target.querySelector('input[type="tel"]').value;
+    const interes = e.target.querySelector('select').value || 'información general';
+    const msg = encodeURIComponent(`Hola, soy ${nombre}. Me interesa: ${interes}. Mi teléfono es ${tel}.`);
+    window.open(`https://wa.me/573138713090?text=${msg}`, '_blank');
+  }
+
+  // ─── NAV SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(5,15,8,0.98)'
+      : 'rgba(10,25,15,0.85)';
+  });
+
+  // ─── INIT ───
+  document.addEventListener('DOMContentLoaded', () => {
+    renderLotes('todos');
+    inicializarTorneo();
+  });
+</script>
+
+<!-- n8n Chat Widget -->
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  createChat({
+    webhookUrl: 'YOUR_PRODUCTION_WEBHOOK_URL',
+    mode: 'window',
+    showWelcomeScreen: true,
+    initialMessages: [
+      'Hola 👋',
+      'Soy el asesor virtual de Parcelación El Edén.',
+      'Puedo ayudarte con lotes disponibles, precios, inversión y visitas.'
+    ],
+    i18n: {
+      es: {
+        title: 'Parcelación El Edén',
+        subtitle: 'Asesor virtual inmobiliario',
+        footer: '',
+        getStarted: 'Iniciar conversación',
+        inputPlaceholder: 'Escribe tu consulta...'
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
